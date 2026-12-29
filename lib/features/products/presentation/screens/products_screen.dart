@@ -48,8 +48,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   void _addToCart(Product product) {
     widget.cartViewModel.addProduct(product);
-    // No change needed here: fixing task M1 in app_toast.dart also makes this
-    // message spoken.
     AppToast.show(context, '${product.name} added to basket');
   }
 
@@ -70,27 +68,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
         child: ListenableBuilder(
           listenable: _viewModel,
           builder: (context, _) => switch (_viewModel.status) {
-            // TODO(a11y): [M2 Status message]
-            // The spinner is announced with no context, so users don't know
-            // what is loading.
-            // Fix:
-            //
-            //   ProductsStatus.loading => const Center(
-            //     child: CircularProgressIndicator(
-            //       semanticsLabel: 'Loading products',
-            //     ),
-            //   ),
-            //
-            // Test it by hand: the spinner shows for less than a second, so
-            // TEMPORARILY make loading slower in lib/main.dart:
-            //
-            //   runApp(FreshMarketApp(dependencies: AppDependencies.mock(
-            //     latency: const Duration(seconds: 10),
-            //   )));
-            //
-            // Turn on TalkBack / VoiceOver and restart the app (hot reload is
-            // not enough). Move to the spinner: you should hear "Loading
-            // products". Undo the change when you're done.
             ProductsStatus.loading => const Center(
               child: CircularProgressIndicator(),
             ),
@@ -167,29 +144,6 @@ class _ErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // TODO(a11y): [M3 Status message]
-          // The error appears after loading, but nobody tells the screen reader
-          // user about it.
-          // Fix: make it a live region, so it is read as soon as it appears.
-          //
-          //   Semantics(
-          //     liveRegion: true,
-          //     child: const Text('Something went wrong'),
-          //   ),
-          //
-          // Test it by hand: the mock data never fails, so TEMPORARILY make it
-          // fail in
-          // lib/features/products/data/datasources/product_mock_data_source.dart:
-          //
-          //   Future<List<Map<String, dynamic>>> fetchProducts() async {
-          //     await Future<void>.delayed(latency);
-          //     throw Exception('test'); // TEMP for M3
-          //   }
-          //
-          // Turn on TalkBack / VoiceOver and restart the app. You should hear
-          // "Something went wrong" as soon as it appears, without moving to it.
-          // Tap "Try again": it should be read again. Undo the change when
-          // you're done.
           const Text('Something went wrong'),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: onRetry, child: const Text('Try again')),

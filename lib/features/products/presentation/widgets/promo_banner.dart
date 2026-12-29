@@ -7,15 +7,6 @@ class PromoBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO(a11y): [S10 Semantics]
-    // The banner is tappable, but the screen reader does not say it is a
-    // button.
-    // Fix: wrap the Material in Semantics(button: true).
-    //
-    //   return Semantics(
-    //     button: true,
-    //     child: Material(...),
-    //   );
     return Material(
       borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
@@ -26,24 +17,11 @@ class PromoBanner extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // TODO(a11y): [A2 Alt text]
-              // The image has no alt text. It shows a basket of fruit behind
-              // the text and adds no information.
-              // Fix: mark it as decorative.
-              //
-              //   Image.asset(
-              //     'assets/images/promo_banner.png',
-              //     excludeFromSemantics: true,
-              //     ...
-              //   ),
               Image.asset(
                 'assets/images/promo_banner.png',
                 fit: BoxFit.cover,
                 alignment: Alignment.centerRight,
               ),
-              // TODO(a11y): [S10 Semantics]
-              // The emojis are read aloud: "strawberry, Weekend deals, lemon".
-              // Fix: add `semanticsLabel: 'Weekend deals'` to the Text.
               const Positioned(
                 left: 20,
                 top: 20,
@@ -85,9 +63,6 @@ class _ShopNowPill extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
       ),
-      // TODO(a11y): [S10 Semantics]
-      // The arrow is read aloud: "Shop now, right arrow".
-      // Fix: add `semanticsLabel: 'Shop now'` to the Text.
       child: Text(
         'Shop now →',
         style: TextStyle(

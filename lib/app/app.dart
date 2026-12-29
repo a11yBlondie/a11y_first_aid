@@ -16,8 +16,6 @@ class FreshMarketApp extends StatelessWidget {
     return MaterialApp(
       title: 'Fresh Market',
       debugShowCheckedModeBanner: false,
-      // Use it to spot missing labels, unwanted stops and wrong reading order.
-      // showSemanticsDebugger: true,
       theme: AppTheme.light(),
       initialRoute: AppRoutes.products,
       routes: {

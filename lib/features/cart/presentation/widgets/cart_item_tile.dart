@@ -30,16 +30,6 @@ class CartItemTile extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              // TODO(a11y): [A3 Alt text]
-              // The image has no alt text. The product name is right next to
-              // it, so the image adds no new information.
-              // Fix: mark it as decorative.
-              //
-              //   Image.asset(
-              //     product.imageAsset,
-              //     excludeFromSemantics: true,
-              //     ...
-              //   ),
               child: Image.asset(
                 product.imageAsset,
                 width: 64,
@@ -48,16 +38,6 @@ class CartItemTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            // TODO(a11y): [S14 Semantics]
-            // Name, unit and price are three separate stops. Read them as one:
-            // "Red Apples, 1 kg, $5.98".
-            // Fix: wrap the Expanded's child Column in MergeSemantics.
-            //
-            //   Expanded(
-            //     child: MergeSemantics(
-            //       child: Column(...),
-            //     ),
-            //   ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,14 +58,6 @@ class CartItemTile extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                // TODO(a11y): [S12 Semantics]
-                // Icon-only button with no name.
-                // Fix: add a tooltip that names the product.
-                //
-                //   IconButton(
-                //     tooltip: 'Remove ${product.name}',
-                //     ...
-                //   ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   onPressed: onRemove,

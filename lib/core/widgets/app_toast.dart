@@ -30,18 +30,6 @@ abstract final class AppToast {
 
     _current = entry;
     Overlay.of(context).insert(entry);
-
-    // TODO(a11y): [M1 Status message]
-    // The toast is only visual, so screen reader users hear nothing after "Add
-    // to basket" or "Place order".
-    // Fix: announce the message. This one line fixes every toast in the app.
-    // Also add `import 'package:flutter/semantics.dart';` at the top.
-    //
-    //   SemanticsService.sendAnnouncement(
-    //     View.of(context),
-    //     message,
-    //     Directionality.of(context),
-    //   );
   }
 }
 
