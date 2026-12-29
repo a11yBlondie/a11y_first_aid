@@ -13,8 +13,6 @@ class CartScreen extends StatelessWidget {
 
   void _placeOrder(BuildContext context) {
     viewModel.placeOrder();
-    // No change needed here: fixing task M1 in app_toast.dart also makes this
-    // message spoken.
     AppToast.show(
       context,
       'Order placed! This is a demo, no payment was taken.',

@@ -48,8 +48,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   void _addToCart(Product product) {
     widget.cartViewModel.addProduct(product);
-    // No change needed here: fixing task M1 in app_toast.dart also makes this
-    // message spoken.
     AppToast.show(context, '${product.name} added to basket');
   }
 
